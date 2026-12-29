@@ -2,7 +2,7 @@
   "schema_version": 3,
   "currency": "USD",
   "unit": "usd_per_million_tokens",
-  "updated_at": "2026-12-29T11:39:28Z",
+  "updated_at": "2026-12-29T11:45:38Z",
   "models": [
     {
       "id": "claude-opus-5",
@@ -1105,7 +1105,7 @@
       },
       "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Implicit cache read is 20% of input; the model page publishes the same rates rounded to three decimals. Batch File rates are published for Beijing at the same list prices, not for the Global deployment scope. Explicit cache creation and explicit cache hits are priced separately and are not structured.",
+      "notes": "Implicit cache read is 20% of input; the model page publishes the same rates rounded to three decimals. Batch is offered only in Beijing, so it is not listed for this Global deployment scope. Explicit cache creation and explicit cache hits are priced separately and are not structured.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -1135,33 +1135,6 @@
             "input": 0.165,
             "output": 0.66,
             "cache_read": 0.033
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 0,
-          "input_tokens_max": 32000,
-          "pricing": {
-            "input": 0.014,
-            "output": 0.055
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 32001,
-          "input_tokens_max": 256000,
-          "pricing": {
-            "input": 0.0415,
-            "output": 0.165
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 256001,
-          "input_tokens_max": 1000000,
-          "pricing": {
-            "input": 0.0825,
-            "output": 0.33
           }
         }
       ]
@@ -3829,7 +3802,7 @@
       ],
       "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges. gemini-4-argon automatically routes to this model and is billed at these rates from 2026-12-15. From 2027-01-12, cache writes on Standard, Flex and Priority bill at 1.25x the service input rate; there is no cache-write surcharge before then, so no write rate is listed."
+      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges. From 2026-12-15, gemini-4-argon requests from existing projects route to this model at these rates; new projects cannot call that name. From 2027-01-12, cache writes on Standard, Flex and Priority bill at 1.25x the service input rate; there is no cache-write surcharge before then, so no write rate is listed."
     },
     {
       "id": "gemini-4-hydrogen",
@@ -4655,6 +4628,23 @@
       "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global deployment scope. Cache read is the published implicit cache-hit rate. Explicit cache creation and explicit cache hits are priced separately and are not structured."
+    },
+    {
+      "id": "muse-glimmer-1.5-30b",
+      "provider": "meta",
+      "aliases": [
+        "muse-glimmer-1.5",
+        "meta-models/Muse-Glimmer-1.5-30B"
+      ],
+      "context_window": 1048576,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.04
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "notes": "Hosted endpoint: meta-models/Muse-Glimmer-1.5-30B. Context is the served API limit."
     }
   ]
 }

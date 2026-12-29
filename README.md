@@ -36,9 +36,9 @@ Historical catalogs are not updated.
 ## Freshness
 
 <!-- generated:freshness:start -->
-Catalog edited: `2026-12-29T11:39:28Z`.
+Catalog edited: `2026-12-29T11:45:38Z`.
 
-97 models across 11 providers. Model `as_of` dates range from `2026-09-01` to `2026-12-29`.
+98 models across 11 providers. Model `as_of` dates range from `2026-09-01` to `2026-12-29`.
 
 `current.json` is the moving catalog, not a promise that every price was verified today.
 Check each model's `as_of` date, `status`, notes and [source provenance](prices/sources.md).

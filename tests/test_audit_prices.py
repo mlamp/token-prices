@@ -82,6 +82,10 @@ class AuditTests(unittest.TestCase):
         for broken in [sentence.replace('costs 6×', 'costs more than'), sentence.replace('9.2', '9.9')]:
             with self.assertRaises(ValueError):
                 parse_openai(body + broken)
+        for missing in [promo.replace('$15 | $12', '- | $12'),
+                        ' | $6 | $30 | $0.30 | $7.50 | $15 | - | - | - | - | - |']:
+            with self.assertRaisesRegex(ValueError, 'layout differs'):
+                parse_openai(body.replace(promo, missing) + sentence)
 
     def test_unbanded_table_has_no_inferred_cache(self):
         body = OPENAI + '\n### Standard pricing data\n| Model | Input | Output | Cached input |\n| gpt-simple | $1 | $5 | - |\n'

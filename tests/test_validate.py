@@ -317,6 +317,11 @@ class CatalogTests(unittest.TestCase):
                          {'input': .95, 'output': 4, 'cache_read': .19})
         self.assertEqual(self.models['kimi-k2.7-code']['context_window'], 262144)
 
+    def test_qwen_global_scope_has_no_batch(self):
+        self.assertEqual(self.select('qwen3.7-flash', 'standard', 256001)['output'], .66)
+        with self.assertRaises(StopIteration):
+            self.select('qwen3.7-flash', 'batch', 100)
+
     def test_google_retired_names_follow_the_billed_model(self):
         names = {a: m['id'] for m in self.doc['models'] for a in m.get('aliases', [])}
         for alias, mid in [('gemini-4-argon', 'gemini-4-carbon'), ('argon', 'gemini-4-carbon'),
@@ -377,6 +382,7 @@ class CatalogTests(unittest.TestCase):
             'mistral-5-flash': {'input': .21, 'output': .6, 'cache_read': .025},
             'mistral-5-nano': {'input': .105, 'output': .3, 'cache_read': .0125},
             'qwen4-max': {'input': 1.413, 'output': 4.24},
+            'muse-glimmer-1.5-30b': {'input': .3, 'output': 1.2, 'cache_read': .04},
             'qwen4-35b-a3b': {'input': .057, 'output': .339, 'cache_read': .003},
         }.items():
             self.assertEqual(self.models[mid]['pricing'], pricing)

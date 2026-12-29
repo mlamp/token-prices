@@ -90,7 +90,7 @@ First-party global/international list rates are preferred. Hosted-only entries u
 
 | `claude-fable-5-2` | [Specifications and pricing](https://platform.claude.com/docs/en/models/fable-5-2/overview) | Anthropic | global USD | 2026-12-29 | [Pricing](https://platform.claude.com/docs/en/about-claude/pricing): full 1M context, Batch 50%, Fast 2x including caches. |
 | `claude-mythos-5-2` | [Specifications and pricing](https://platform.claude.com/docs/en/models/fable-5-2/overview) | Anthropic | global USD | 2026-12-29 | Same specifications/pricing as Fable 5.2; organization verification required. |
-| `gemini-4-carbon` | [Specifications and pricing](https://aistudio.google.com/docs/pricing) | Google Gemini API | global USD | 2026-12-29 | Regular rates; implicit caching only. gemini-4-argon routes here from 2026-12-15. [Unified context](https://aistudio.google.com/docs/models/gemini-4-carbon). |
+| `gemini-4-carbon` | [Specifications and pricing](https://aistudio.google.com/docs/pricing) | Google Gemini API | global USD | 2026-12-29 | Regular rates; implicit caching only. gemini-4-argon requests from existing projects route here from 2026-12-15. [Unified context](https://aistudio.google.com/docs/models/gemini-4-carbon). |
 | `gemini-4-hydrogen` | [Specifications and pricing](https://aistudio.google.com/docs/pricing) | Google Gemini API | global USD | 2026-12-29 | Regular global rates; implicit caching only. [Unified context](https://aistudio.google.com/docs/models/gemini-4-hydrogen). |
 | `gpt-6-cyber` | [Specifications and pricing](https://developers.openai.com/api/docs/models/gpt-6-cyber) | OpenAI | global USD | 2026-12-29 | Daybreak Red access required. Short/long rates include both cache-write retentions; other services unpublished. |
 | `claude-opus-5-6` | [Specifications and pricing](https://platform.claude.com/docs/en/models/opus-5-6/overview) | Anthropic | global USD | 2026-12-29 | [Pricing](https://platform.claude.com/docs/en/about-claude/pricing): full 1M context, Batch 50%, cache read 0.05x input. Fast rates apply only on Claude Models on Google Cloud (Anthropic managed), per [Fast availability](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability). |
@@ -107,6 +107,7 @@ First-party global/international list rates are preferred. Hosted-only entries u
 | `mistral-5-nano` | [Pricing](https://docs.mistral.ai/inference/pricing) | mistral | global | 2026-12-29 | Public preview. [ID and context](https://docs.mistral.ai/models/mistral-5-nano). |
 | `qwen4-max` | [Pricing](https://www.alibabacloud.com/help/en/model-studio/model-pricing) | Alibaba Cloud Model Studio | global / Frankfurt | 2026-12-29 | Global USD; both thinking modes. [Model page](https://www.alibabacloud.com/help/en/model-studio/qwen4-max). [Cache documentation](https://www.alibabacloud.com/help/en/model-studio/context-cache) defers rates to the console. |
 | `qwen4-35b-a3b` | [Pricing](https://www.alibabacloud.com/help/en/model-studio/model-pricing) | Alibaba Cloud Model Studio | global / Frankfurt | 2026-12-29 | Global USD; both thinking modes. [Model page](https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b) publishes the cache rates. |
+| `muse-glimmer-1.5-30b` | [Pricing](https://api.deepinfra.com/models/list) | DeepInfra | public serverless / region unspecified | 2026-12-29 | USD serverless list rates; cents_per_token multiplied by 10,000. Cache factor from model metadata. |
 
 ## Model identity and availability
 
@@ -116,7 +117,7 @@ Claude IDs, context and active status: [models](https://platform.claude.com/docs
 
 DeepSeek [pricing and redirects](https://api-docs.deepseek.com/quick_start/pricing/) identifies `deepseek-flash` as V4.1 Flash, including the former V4 Flash Vision endpoint. V4 Pro serves V4-Pro-0813. Peak rates are the baseline; off-peak is 50% cheaper.
 
-Qwen IDs/context: the pricing bands on [Model Studio pricing](https://www.alibabacloud.com/help/en/model-studio/model-pricing). Global Frankfurt prices are used when available, otherwise Singapore international. [Cache documentation](https://www.alibabacloud.com/help/en/model-studio/context-cache) defers some new-model rates to the console, so those previous cache rates were removed. Qwen 27B and 3.7 Flash use the documented 20% implicit cache factor. Qwen 3.7 Flash batch is 50% of input/output list rates; caching is unavailable in batch. Explicit caching differs and is excluded.
+Qwen IDs/context: the pricing bands on [Model Studio pricing](https://www.alibabacloud.com/help/en/model-studio/model-pricing). Global Frankfurt prices are used when available, otherwise Singapore international. [Cache documentation](https://www.alibabacloud.com/help/en/model-studio/context-cache) defers some new-model rates to the console, so those previous cache rates were removed. Qwen 27B and 3.7 Flash use the documented 20% implicit cache factor. Batch for Qwen 3.7 Flash is offered only in [Beijing](https://www.alibabacloud.com/help/en/model-studio/batch-inference), so the Global row has no Batch tier. Explicit caching differs and is excluded.
 
 Z.AI IDs/context: [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3), [Flash/FlashX](https://docs.z.ai/guides/vlm/glm-5.3-flash), [GLM-5.2](https://docs.z.ai/guides/llm/glm-5.2), [GLM-4.7/FlashX](https://docs.z.ai/guides/llm/glm-4.7). Token cache reads and temporary storage discounts are distinct.
 
@@ -187,7 +188,7 @@ Kimi migrated its Chat and Batch tables to a Mintlify manifest. The source helpe
 
 Rows dated 2026-12-29 were compared with the provider sources in the table. Earlier sections describe historical checks; this section supersedes their price, alias and availability statements.
 
-Added Claude Opus 5.6 and Sonnet 5.6, GPT-6.3 Astra, GPT-6.2 Astra, Sol and Cyber, Gemini Neon and Helium, Kimi K3.2 Flash, GLM-5.4, Mistral 5 Flash and Nano, Qwen4 Max and Qwen4 35B. Generic aliases `opus`, `sonnet`, `astra`, `sol`, `codex` and `cyber` follow the new versions; version-specific names stay with their versions.
+Added Claude Opus 5.6 and Sonnet 5.6, GPT-6.3 Astra, GPT-6.2 Astra, Sol and Cyber, Gemini Neon and Helium, Kimi K3.2 Flash, GLM-5.4, Mistral 5 Flash and Nano, Qwen4 Max and Qwen4 35B, and Muse Glimmer 1.5. Generic aliases `opus`, `sonnet`, `astra`, `sol`, `codex` and `cyber` follow the new versions; version-specific names stay with their versions.
 
 Price changes:
 
@@ -195,18 +196,19 @@ Price changes:
 - GPT-6 Cyber now publishes long-context cache writes.
 - Grok 4.5, 4.6 and 4.7 now have a 20% [Batch discount](https://docs.x.ai/developers/pricing) on all token types.
 - Qwen 3.8 implicit cache-hit rates are published on each model page and are now listed.
+- Qwen 3.7 Flash loses its Batch tier, which Alibaba offers only in Beijing.
 - [Claude Opus 4.8 Fast](https://platform.claude.com/docs/en/build-with-claude/fast-mode) was removed on November 30, so its tier is gone.
 
 GPT-6.2 Astra and Sol Ultrafast use the regular rate, 6x Standard, which OpenAI publishes as effective March 1, 2027. The current 3x rate is a promotion and is recorded in notes. This matches the treatment of Google's dated promotions. The audit helper applies the same rule. OpenAI's [background completion windows](https://developers.openai.com/api/docs/guides/background) discount Standard by 30% or 40%; the schema has no matching service, so they are notes.
 
 Claude Opus 5.6 Fast is priced by Anthropic but [offered only on Claude Models on Google Cloud](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability), not on the Claude API.
 
-Google [deprecations](https://ai.google.dev/gemini-api/docs/deprecations) routes `gemini-4-argon` to Carbon, `gemini-2.5-pro` to 3.8 Flash and `gemini-2.5-flash` to 3.5 Flash-Lite, each billed at the target's rates. Those names are now aliases and the separate Argon row is removed. [Gemini 4 cache writes](https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes) become chargeable on January 12, 2027; no write rate is listed before then.
+Google [deprecations](https://ai.google.dev/gemini-api/docs/deprecations) routes `gemini-4-argon` to Carbon for existing projects, `gemini-2.5-pro` to 3.8 Flash and `gemini-2.5-flash` to 3.5 Flash-Lite, each billed at the target's rates. Those names are now aliases and the separate Argon row is removed. [Gemini 4 cache writes](https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes) become chargeable on January 12, 2027; no write rate is listed before then.
 
 [xAI release notes](https://docs.x.ai/developers/release-notes) record the end of life of Grok Build 0.1 on November 19. OpenAI [deprecations](https://developers.openai.com/api/docs/deprecations) schedules GPT-5.3 Codex and GPT-5.4 Nano for shutdown on April 1, 2027. Codestral 2508 [retires on December 31](https://docs.mistral.ai/models/codestral-25-08). Kimi lists [K2.5 as deprecated](https://platform.kimi.ai/docs/models). These rows are marked legacy.
 
 Mistral's pricing table no longer lists cached rates for Small 4 and Ministral 3. Its [caching documentation](https://docs.mistral.ai/inference/conversations/advanced/prompt-caching) sets the default at 10% of input, so the existing rates stand.
 
-Excluded: OpenAI Rosalind, Law and Healthcare configurations have specialized access or promotional terms and no published model specifications. Cohere Command A+ has conflicting public prices, $0 and $2.50/$10. Older models that were never tracked are not added.
+Excluded: OpenAI Rosalind, Law and Healthcare configurations have specialized access or promotional terms and no published model specifications. Cohere Command A+ has conflicting public prices, $0 and $2.50/$10. DeepInfra also hosts new models from developers this catalog does not track, such as Tencent, Thinking Machines and inclusionAI. Older models that were never tracked are not added.
 
 Not verified: `command-a-03-2025`, whose price is absent from the retrieved Cohere pages, plus retained historical or retired rows (`chat-latest-07012026`, `kimi-k2.5`, `gemini-3-pro-preview`, `grok-build-0.1`, `mistral-large-2512`, `mistral-medium-3-5`, `codestral-2508`).

@@ -118,11 +118,14 @@ def apply_regular_ultrafast(body: str, result: dict) -> None:
     for name in ['astra', 'sol']:
         mid = f'gpt-{match[1]}-{name}'
         tiers = result.get(mid, [])
+        def shape(service):
+            return [(t['input_tokens_min'], t['input_tokens_max'], sorted(t['pricing']))
+                    for t in tiers if t['service_tier'] == service]
+        # Never invent a band or cache rate that the promotional table leaves unpublished.
+        if not shape('ultrafast') or shape('ultrafast') != shape('standard'):
+            raise ValueError(f'{mid}: promotional Ultrafast layout differs from Standard')
         standard = {t['input_tokens_min']: t['pricing'] for t in tiers if t['service_tier'] == 'standard'}
-        promotional = [t for t in tiers if t['service_tier'] == 'ultrafast']
-        if not promotional or any(t['input_tokens_min'] not in standard for t in promotional):
-            raise ValueError(f'{mid}: promotional Ultrafast rates lack a Standard counterpart')
-        for tier in promotional:
+        for tier in [t for t in tiers if t['service_tier'] == 'ultrafast']:
             tier['pricing'] = {field: float(Decimal(str(value)) * int(match[2]))
                                for field, value in standard[tier['input_tokens_min']].items()}
 
