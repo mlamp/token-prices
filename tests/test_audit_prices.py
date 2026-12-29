@@ -56,6 +56,37 @@ class AuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_openai(body.replace(row, row.replace('$1 |', '$3 |'), 1))
 
+    def test_prose_boundary_and_regular_ultrafast(self):
+        header = '| Model | ' + ' | '.join(prefix + name
+            for prefix in ['Short context ', 'Long context ']
+            for name in ['input', 'output', 'cached input', '30m write', '12h write']) + ' |'
+        standard = ' | $2 | $10 | $0.10 | $2.50 | $5 | $4 | $15 | $0.20 | $5 | $10 |'
+        promo = ' | $6 | $30 | $0.30 | $7.50 | $15 | $12 | $45 | $0.60 | $15 | $30 |'
+        names = ['| gpt-9.2-astra', '| gpt-9.2-sol']
+        body = ('use **Short** for requests with up to 272,000 input tokens, including cached input. '
+                'Above 272,000 input tokens, Long rates apply to all tokens.\n')
+        for service, rates, models in [('Standard', standard, names + ['| gpt-9-sol']),
+                                       ('Ultrafast', promo, names + ['| gpt-9-sol'])]:
+            body += f'### {service} pricing data\n{header}\n' + '\n'.join(m + rates for m in models) + '\n'
+        sentence = ('Promotional Ultrafast pricing for GPT-9.2 Astra and Sol ends February 28, 2027 (Pacific time). '
+                    'Starting March 1, Ultrafast costs 6× the Standard rate for these models.')
+        result = parse_openai(body + sentence)
+        for mid in ['gpt-9.2-astra', 'gpt-9.2-sol']:
+            short, long = [t for t in result[mid] if t['service_tier'] == 'ultrafast']
+            self.assertEqual((short['input_tokens_max'], long['input_tokens_min']), (272000, 272001))
+            self.assertEqual(short['pricing'], {'input': 12, 'output': 60, 'cache_read': .6,
+                'cache_30m_write': 15, 'cache_12h_write': 30, 'cache_write': 15})
+            self.assertEqual(long['pricing']['output'], 90)
+        self.assertEqual(result['gpt-9-sol'][2]['pricing']['input'], 6)
+        self.assertEqual(parse_openai(body)['gpt-9.2-sol'][2]['pricing']['input'], 6)
+        for broken in [sentence.replace('costs 6×', 'costs more than'), sentence.replace('9.2', '9.9')]:
+            with self.assertRaises(ValueError):
+                parse_openai(body + broken)
+        for missing in [promo.replace('$15 | $12', '- | $12'),
+                        ' | $6 | $30 | $0.30 | $7.50 | $15 | - | - | - | - | - |']:
+            with self.assertRaisesRegex(ValueError, 'layout differs'):
+                parse_openai(body.replace(promo, missing) + sentence)
+
     def test_unbanded_table_has_no_inferred_cache(self):
         body = OPENAI + '\n### Standard pricing data\n| Model | Input | Output | Cached input |\n| gpt-simple | $1 | $5 | - |\n'
         tier = parse_openai(body)['gpt-simple'][0]

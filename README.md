@@ -36,9 +36,9 @@ Historical catalogs are not updated.
 ## Freshness
 
 <!-- generated:freshness:start -->
-Catalog edited: `2026-11-13T10:08:59Z`.
+Catalog edited: `2026-12-29T11:45:38Z`.
 
-84 models across 11 providers. Model `as_of` dates range from `2026-09-01` to `2026-11-13`.
+98 models across 11 providers. Model `as_of` dates range from `2026-09-01` to `2026-12-29`.
 
 `current.json` is the moving catalog, not a promise that every price was verified today.
 Check each model's `as_of` date, `status`, notes and [source provenance](prices/sources.md).
@@ -85,11 +85,11 @@ standard band that starts at zero, cache fields included. If a model has no
 
 ## Match a model name
 
-Match `id` and `aliases` case-insensitively. For example, `claude-opus-5.5`, `opus-5.5`,
-`opus-5-5` and `opus` all resolve to `claude-opus-5-5`. An alias is a catalog lookup
+Match `id` and `aliases` case-insensitively. For example, `claude-opus-5.6`, `opus-5.6`,
+`opus-5-6` and `opus` all resolve to `claude-opus-5-6`. An alias is a catalog lookup
 name; it may not be accepted in a provider API request.
 
-Primary IDs follow provider spelling where available: `claude-opus-5-5`, `gpt-6.1-sol`,
+Primary IDs follow provider spelling where available: `claude-opus-5-6`, `gpt-6.2-sol`,
 or a dated snapshot such as `claude-haiku-4-5-20251001`. Generic names follow the
 current model; version names stay with that version. Redirected endpoints follow the
 model actually served. For hosted models, use the serving endpoint recorded in

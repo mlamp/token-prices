@@ -2,7 +2,7 @@
   "schema_version": 3,
   "currency": "USD",
   "unit": "usd_per_million_tokens",
-  "updated_at": "2026-11-13T10:08:59Z",
+  "updated_at": "2026-12-29T11:45:38Z",
   "models": [
     {
       "id": "claude-opus-5",
@@ -19,7 +19,7 @@
         "cache_5m_write": 6.25,
         "cache_1h_write": 10.0
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing_tiers": [
         {
@@ -58,7 +58,8 @@
             "cache_1h_write": 20.0
           }
         }
-      ]
+      ],
+      "notes": "Fast mode is a research preview that requires access through an Anthropic account manager."
     },
     {
       "id": "claude-opus-4-8",
@@ -76,7 +77,7 @@
         "cache_5m_write": 6.25,
         "cache_1h_write": 10.0
       },
-      "as_of": "2026-11-13",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing_tiers": [
         {
@@ -102,21 +103,9 @@
             "cache_5m_write": 3.125,
             "cache_1h_write": 5.0
           }
-        },
-        {
-          "service_tier": "fast",
-          "input_tokens_min": 0,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 10.0,
-            "output": 50.0,
-            "cache_read": 1.0,
-            "cache_5m_write": 12.5,
-            "cache_1h_write": 20.0
-          }
         }
       ],
-      "notes": "Fast mode is deprecated, requires the fast-mode-2026-02-01 beta header, and will be removed on 2026-11-30. Standard remains available."
+      "notes": "Fast mode was removed on 2026-11-30; Standard and Batch remain available."
     },
     {
       "id": "claude-sonnet-5",
@@ -133,7 +122,7 @@
         "cache_5m_write": 2.5,
         "cache_1h_write": 4.0
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing_tiers": [
         {
@@ -178,7 +167,7 @@
         "cache_5m_write": 3.75,
         "cache_1h_write": 6.0
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing_tiers": [
         {
@@ -224,7 +213,7 @@
         "cache_5m_write": 1.25,
         "cache_1h_write": 2.0
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing_tiers": [
         {
@@ -268,7 +257,7 @@
         "cache_5m_write": 12.5,
         "cache_1h_write": 20.0
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing_tiers": [
         {
@@ -313,7 +302,7 @@
         "cache_5m_write": 12.5,
         "cache_1h_write": 20.0
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "notes": "Same list input/output as fable-5; cache_read 75% cheaper Superseded by Fable 5.2; historical rates retained.",
       "status": "legacy",
       "pricing_tiers": [
@@ -358,7 +347,7 @@
         "cache_12h_write": 0.5,
         "cache_write": 0.25
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request.",
       "pricing_tiers": [
@@ -483,7 +472,7 @@
         "cache_12h_write": 5.0,
         "cache_write": 2.5
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request.",
       "pricing_tiers": [
@@ -601,28 +590,28 @@
       ],
       "context_window": 1050000,
       "pricing": {
-        "input": 4.0,
-        "output": 20.0,
-        "cache_read": 0.4,
-        "cache_30m_write": 5.0,
-        "cache_12h_write": 10.0,
-        "cache_write": 5.0
+        "input": 5.0,
+        "output": 30.0,
+        "cache_read": 0.5,
+        "cache_30m_write": 6.25,
+        "cache_12h_write": 12.5,
+        "cache_write": 6.25
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request. Published table labels these rates promotional through at least 2026-11-21; no separate undiscounted rate is supplied.",
+      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request. Regular rates; the earlier $4/$20 promotion has ended.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
           "input_tokens_min": 0,
           "input_tokens_max": 272000,
           "pricing": {
-            "input": 4.0,
-            "output": 20.0,
-            "cache_read": 0.4,
-            "cache_30m_write": 5.0,
-            "cache_12h_write": 10.0,
-            "cache_write": 5.0
+            "input": 5.0,
+            "output": 30.0,
+            "cache_read": 0.5,
+            "cache_30m_write": 6.25,
+            "cache_12h_write": 12.5,
+            "cache_write": 6.25
           }
         },
         {
@@ -630,64 +619,12 @@
           "input_tokens_min": 272001,
           "input_tokens_max": null,
           "pricing": {
-            "input": 8.0,
-            "output": 30.0,
-            "cache_read": 0.8,
-            "cache_30m_write": 10.0,
-            "cache_12h_write": 20.0,
-            "cache_write": 10.0
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 0,
-          "input_tokens_max": 272000,
-          "pricing": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.2,
-            "cache_30m_write": 2.5,
-            "cache_12h_write": 5.0,
-            "cache_write": 2.5
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 272001,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 4.0,
-            "output": 15.0,
-            "cache_read": 0.4,
-            "cache_30m_write": 5.0,
-            "cache_12h_write": 10.0,
-            "cache_write": 5.0
-          }
-        },
-        {
-          "service_tier": "flex",
-          "input_tokens_min": 0,
-          "input_tokens_max": 272000,
-          "pricing": {
-            "input": 2.0,
-            "output": 10.0,
-            "cache_read": 0.2,
-            "cache_30m_write": 2.5,
-            "cache_12h_write": 5.0,
-            "cache_write": 2.5
-          }
-        },
-        {
-          "service_tier": "flex",
-          "input_tokens_min": 272001,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 4.0,
-            "output": 15.0,
-            "cache_read": 0.4,
-            "cache_30m_write": 5.0,
-            "cache_12h_write": 10.0,
-            "cache_write": 5.0
+            "input": 10.0,
+            "output": 45.0,
+            "cache_read": 1.0,
+            "cache_30m_write": 12.5,
+            "cache_12h_write": 25.0,
+            "cache_write": 12.5
           }
         },
         {
@@ -695,25 +632,77 @@
           "input_tokens_min": 0,
           "input_tokens_max": 272000,
           "pricing": {
-            "input": 8.0,
-            "output": 40.0,
-            "cache_read": 0.8,
-            "cache_30m_write": 10.0,
-            "cache_12h_write": 20.0,
-            "cache_write": 10.0
-          }
-        },
-        {
-          "service_tier": "fast",
-          "input_tokens_min": 272001,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 16.0,
+            "input": 10.0,
             "output": 60.0,
-            "cache_read": 1.6,
-            "cache_30m_write": 20.0,
-            "cache_12h_write": 40.0,
-            "cache_write": 20.0
+            "cache_read": 1.0,
+            "cache_30m_write": 12.5,
+            "cache_12h_write": 25.0,
+            "cache_write": 12.5
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 20.0,
+            "output": 90.0,
+            "cache_read": 2.0,
+            "cache_30m_write": 25.0,
+            "cache_12h_write": 50.0,
+            "cache_write": 25.0
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 2.5,
+            "output": 15.0,
+            "cache_read": 0.25,
+            "cache_30m_write": 3.125,
+            "cache_12h_write": 6.25,
+            "cache_write": 3.125
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 5.0,
+            "output": 22.5,
+            "cache_read": 0.5,
+            "cache_30m_write": 6.25,
+            "cache_12h_write": 12.5,
+            "cache_write": 6.25
+          }
+        },
+        {
+          "service_tier": "flex",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 2.5,
+            "output": 15.0,
+            "cache_read": 0.25,
+            "cache_30m_write": 3.125,
+            "cache_12h_write": 6.25,
+            "cache_write": 3.125
+          }
+        },
+        {
+          "service_tier": "flex",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 5.0,
+            "output": 22.5,
+            "cache_read": 0.5,
+            "cache_30m_write": 6.25,
+            "cache_12h_write": 12.5,
+            "cache_write": 6.25
           }
         }
       ]
@@ -730,7 +719,7 @@
         "output": 15.0,
         "cache_read": 0.25
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request.",
       "pricing_tiers": [
@@ -818,7 +807,7 @@
         "output": 4.5,
         "cache_read": 0.075
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request.",
       "pricing_tiers": [
@@ -876,8 +865,8 @@
         "output": 14.0,
         "cache_read": 0.175
       },
-      "as_of": "2026-10-07",
-      "status": "current",
+      "as_of": "2026-12-29",
+      "status": "legacy",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -900,7 +889,7 @@
           }
         }
       ],
-      "notes": "Pricing verification incomplete on 2026-11-05: model remains documented but is absent from current pricing tables; prior rates retained."
+      "notes": "Deprecated 2026-10-01; shutdown scheduled 2027-04-01. Standard and Fast rates are published in the specialized pricing table."
     },
     {
       "id": "chat-latest-07012026",
@@ -927,7 +916,7 @@
         "output": 4.4,
         "cache_read": 0.26
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Cache storage is temporarily free; storage charges are not token write prices."
     },
@@ -943,7 +932,7 @@
         "output": 0.5,
         "cache_read": 0.03
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Cache storage is temporarily free; storage charges are not token write prices."
     },
@@ -959,7 +948,7 @@
         "output": 4.4,
         "cache_read": 0.26
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Cache storage is temporarily free; storage charges are not token write prices."
     },
@@ -975,7 +964,7 @@
         "output": 2.2,
         "cache_read": 0.11
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Cache storage is temporarily free; storage charges are not token write prices."
     },
@@ -992,7 +981,7 @@
         "output": 3.96,
         "cache_read": 0.044
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Serves DeepSeek-V4-Pro-0813. Peak list price; off-peak rates are 50% lower and are not structured."
     },
@@ -1010,7 +999,7 @@
         "output": 0.38,
         "cache_read": 0.13
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Hosted endpoint: deepseek-ai/DeepSeek-V3.2. Context is the served API limit.",
       "pricing_tiers": [
@@ -1045,11 +1034,12 @@
       "context_window": 1000000,
       "pricing": {
         "input": 0.113,
-        "output": 0.382
+        "output": 0.382,
+        "cache_read": 0.014
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Cache read omitted when the public documentation defers the model-specific rate to the console. Explicit cache write/storage charges are not represented."
+      "notes": "Cache read is the published implicit cache-hit rate. Explicit cache creation and explicit cache hits are priced separately and are not structured."
     },
     {
       "id": "qwen3.8-27b",
@@ -1063,9 +1053,9 @@
         "output": 3,
         "cache_read": 0.1
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Cache read omitted when the public documentation defers the model-specific rate to the console. Explicit cache write/storage charges are not represented."
+      "notes": "Cache read is the published implicit cache-hit rate. Explicit cache creation and explicit cache hits are priced separately and are not structured."
     },
     {
       "id": "qwen3.8-max",
@@ -1077,11 +1067,12 @@
       "context_window": 1000000,
       "pricing": {
         "input": 1.65,
-        "output": 4.951
+        "output": 4.951,
+        "cache_read": 0.206
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Cache read omitted when the public documentation defers the model-specific rate to the console. Explicit cache write/storage charges are not represented."
+      "notes": "Cache read is the published implicit cache-hit rate. Explicit cache creation and explicit cache hits are priced separately and are not structured."
     },
     {
       "id": "qwen3.8-2.4t-a95b",
@@ -1092,11 +1083,12 @@
       "context_window": 1000000,
       "pricing": {
         "input": 2,
-        "output": 6
+        "output": 6,
+        "cache_read": 0.25
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Cache read omitted when the public documentation defers the model-specific rate to the console. Explicit cache write/storage charges are not represented."
+      "notes": "Cache read is the published implicit cache-hit rate. Explicit cache creation and explicit cache hits are priced separately and are not structured."
     },
     {
       "id": "qwen3.7-flash",
@@ -1111,9 +1103,9 @@
         "output": 0.11,
         "cache_read": 0.0056
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Implicit cache read is 20% of input. Explicit cache writes/storage excluded.",
+      "notes": "Implicit cache read is 20% of input; the model page publishes the same rates rounded to three decimals. Batch is offered only in Beijing, so it is not listed for this Global deployment scope. Explicit cache creation and explicit cache hits are priced separately and are not structured.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -1144,33 +1136,6 @@
             "output": 0.66,
             "cache_read": 0.033
           }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 0,
-          "input_tokens_max": 32000,
-          "pricing": {
-            "input": 0.014,
-            "output": 0.055
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 32001,
-          "input_tokens_max": 256000,
-          "pricing": {
-            "input": 0.0415,
-            "output": 0.165
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 256001,
-          "input_tokens_max": 1000000,
-          "pricing": {
-            "input": 0.0825,
-            "output": 0.33
-          }
         }
       ]
     },
@@ -1189,7 +1154,7 @@
         "cache_5m_write": 3,
         "cache_1h_write": 6
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "First-party Kimi API global USD list rates. Verified against published HTML table literals; pre-tax. Cache writes billed separately by 5-minute/1-hour TTL.",
       "pricing_tiers": [
@@ -1233,7 +1198,7 @@
         "output": 4,
         "cache_read": 0.19
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "legacy",
       "notes": "First-party Kimi API global USD list rates. Verified against published HTML table literals; pre-tax. HighSpeed is a separately priced endpoint and is not inferred as a service tier. Closed to new users from 2026-10-31; planned retirement by end of December 2026. Published Batch prices take precedence over inferred factors.",
       "pricing_tiers": [
@@ -1272,8 +1237,8 @@
         "cache_read": 0.07
       },
       "as_of": "2026-09-01",
-      "status": "current",
-      "notes": "Verification incomplete on 2026-10-07: first-party pricing page returned HTTP 403; prior rates, context and availability retained. Serving provider and region of prior rates are unspecified."
+      "status": "legacy",
+      "notes": "Verification incomplete on 2026-10-07: first-party pricing page returned HTTP 403; prior rates, context and availability retained. Serving provider and region of prior rates are unspecified. Listed as deprecated by the provider on 2026-12-29."
     },
     {
       "id": "grok-4.5",
@@ -1289,9 +1254,9 @@
         "output": 6.0,
         "cache_read": 0.3
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table.",
+      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table. Batch is 20% below standard for all token types.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -1312,6 +1277,26 @@
             "output": 12.0,
             "cache_read": 0.6
           }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": 199999,
+          "pricing": {
+            "input": 1.6,
+            "output": 4.8,
+            "cache_read": 0.24
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 200000,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 3.2,
+            "output": 9.6,
+            "cache_read": 0.48
+          }
         }
       ]
     },
@@ -1319,17 +1304,18 @@
       "id": "grok-4.6",
       "provider": "xai",
       "aliases": [
-        "grok4.6"
+        "grok4.6",
+        "grok-4.6-latest"
       ],
       "pricing": {
         "input": 2.0,
         "output": 6.0,
         "cache_read": 0.5
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "context_window": 500000,
-      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table.",
+      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table. Batch is 20% below standard for all token types.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -1349,6 +1335,26 @@
             "input": 4.0,
             "output": 12.0,
             "cache_read": 1.0
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": 199999,
+          "pricing": {
+            "input": 1.6,
+            "output": 4.8,
+            "cache_read": 0.4
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 200000,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 3.2,
+            "output": 9.6,
+            "cache_read": 0.8
           }
         }
       ]
@@ -1374,7 +1380,7 @@
         "output": 2.5,
         "cache_read": 0.2
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table. Retired fast endpoints redirect here; old endpoint prices no longer apply.",
       "pricing_tiers": [
@@ -1434,7 +1440,7 @@
         "output": 7.5,
         "cache_read": 0.15
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Regular baseline effective 2027-01-01. Through 2026-12-31 token rates are discounted 50%; promotion is not structured. Cache storage and grounding are additional charges. gemini-3.5-flash automatically routes to this model and is billed at these rates.",
       "pricing_tiers": [
@@ -1493,7 +1499,7 @@
         "output": 12,
         "cache_read": 0.2
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "preview",
       "notes": "Text rates; reasoning output included. Cache storage and grounding are additional charges.",
       "pricing_tiers": [
@@ -1599,7 +1605,8 @@
       "provider": "google",
       "aliases": [
         "gemini-3.5-lite",
-        "gemini-flash-lite"
+        "gemini-flash-lite",
+        "gemini-2.5-flash"
       ],
       "context_window": 1048576,
       "pricing": {
@@ -1607,9 +1614,9 @@
         "output": 2.5,
         "cache_read": 0.03
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Text input/output rates. Cache storage and grounding are additional charges.",
+      "notes": "Text input/output rates. Cache storage and grounding are additional charges. gemini-2.5-flash automatically routes here at these rates from 2026-12-01.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -1671,7 +1678,7 @@
         "output": 0.34,
         "cache_read": 0.05
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "notes": "Hosted endpoint: google/gemma-4-31B-it-turbo. Context is the served API limit. DeepInfra retired its Maverick endpoint and redirects it to this Gemma Turbo endpoint.",
       "status": "current",
       "pricing_tiers": [
@@ -1720,7 +1727,7 @@
         "input": 0.1,
         "output": 0.3
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Hosted endpoint: meta-llama/Llama-4-Scout-17B-16E-Instruct. Context is the served API limit.",
       "pricing_tiers": [
@@ -1766,7 +1773,7 @@
         "input": 0.1,
         "output": 0.32
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Hosted endpoint: meta-llama/Llama-3.3-70B-Instruct-Turbo. Context is the served API limit.",
       "pricing_tiers": [
@@ -1803,7 +1810,7 @@
         "input": 0.02,
         "output": 0.04
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Hosted endpoint: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo. Context is the served API limit.",
       "pricing_tiers": [
@@ -1830,11 +1837,10 @@
     {
       "id": "gpt-6-astra",
       "provider": "openai",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "aliases": [
-        "6-astra",
-        "astra"
+        "6-astra"
       ],
       "context_window": 1050000,
       "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request.",
@@ -1982,12 +1988,10 @@
     {
       "id": "gpt-6.1-sol",
       "provider": "openai",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "aliases": [
-        "6.1-sol",
-        "sol",
-        "codex"
+        "6.1-sol"
       ],
       "context_window": 1050000,
       "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request. Ultrafast supports global processing and US/EU data residency; listed rates exclude regional uplifts.",
@@ -2135,7 +2139,7 @@
     {
       "id": "gpt-6-sol",
       "provider": "openai",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "aliases": [
         "6-sol"
@@ -2260,14 +2264,14 @@
     {
       "id": "gpt-6-luna",
       "provider": "openai",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "aliases": [
         "6-luna",
         "luna"
       ],
       "context_window": 1050000,
-      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request.",
+      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request. Background completion windows discount model token rates by 30% (2-hour) or 40% (8-hour) and are not structured.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -2386,7 +2390,7 @@
     {
       "id": "gpt-5.5",
       "provider": "openai",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "aliases": [
         "5.5"
@@ -2474,7 +2478,7 @@
     {
       "id": "gpt-5.5-pro",
       "provider": "openai",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "aliases": [
         "5.5-pro"
@@ -2527,13 +2531,13 @@
     {
       "id": "gpt-5.4-nano",
       "provider": "openai",
-      "as_of": "2026-11-05",
-      "status": "current",
+      "as_of": "2026-12-29",
+      "status": "legacy",
       "aliases": [
         "5.4-nano"
       ],
       "context_window": 400000,
-      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request.",
+      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request. Deprecated 2026-10-01; shutdown scheduled 2027-04-01.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -2575,7 +2579,7 @@
     {
       "id": "gpt-5.4-pro",
       "provider": "openai",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "aliases": [
         "5.4-pro"
@@ -2646,7 +2650,7 @@
     {
       "id": "claude-opus-5-5",
       "provider": "anthropic",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 4,
@@ -2657,7 +2661,6 @@
       },
       "context_window": 1000000,
       "aliases": [
-        "opus",
         "opus-5.5",
         "claude-opus-5.5",
         "opus-5-5"
@@ -2704,7 +2707,7 @@
     {
       "id": "claude-sonnet-5-5",
       "provider": "anthropic",
-      "as_of": "2026-10-08",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 2,
@@ -2715,7 +2718,6 @@
       },
       "context_window": 1000000,
       "aliases": [
-        "sonnet",
         "sonnet-5.5",
         "claude-sonnet-5.5",
         "sonnet-5-5"
@@ -2750,7 +2752,7 @@
     {
       "id": "deepseek-v4.1-flash",
       "provider": "deepseek",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.3,
@@ -2765,12 +2767,12 @@
         "v4-flash-vision",
         "deepseek-v4-flash-vision"
       ],
-      "notes": "Flash endpoints serve DeepSeek-V4.1-Flash-1017. Peak list price; off-peak rates are 50% lower and are not structured."
+      "notes": "Flash endpoints serve DeepSeek-V4.1-Flash-1214. Peak list price; off-peak rates are 50% lower and are not structured."
     },
     {
       "id": "glm-5.3-flashx",
       "provider": "zhipu",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.37,
@@ -2784,7 +2786,7 @@
     {
       "id": "glm-4.7-flashx",
       "provider": "zhipu",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.07,
@@ -2798,7 +2800,7 @@
     {
       "id": "grok-4.7",
       "provider": "xai",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 2.0,
@@ -2806,8 +2808,10 @@
         "cache_read": 0.5
       },
       "context_window": 500000,
-      "aliases": [],
-      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table.",
+      "aliases": [
+        "grok-4.7-latest"
+      ],
+      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table. Batch is 20% below standard for all token types.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -2828,13 +2832,33 @@
             "output": 12.0,
             "cache_read": 1.0
           }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": 199999,
+          "pricing": {
+            "input": 1.6,
+            "output": 4.8,
+            "cache_read": 0.4
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 200000,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 3.2,
+            "output": 9.6,
+            "cache_read": 0.8
+          }
         }
       ]
     },
     {
       "id": "grok-4.20-0309-reasoning",
       "provider": "xai",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 1.25,
@@ -2908,7 +2932,7 @@
       "id": "grok-build-0.1",
       "provider": "xai",
       "as_of": "2026-10-07",
-      "status": "current",
+      "status": "legacy",
       "pricing": {
         "input": 1.0,
         "output": 2.0,
@@ -2920,7 +2944,7 @@
         "grok-code-fast",
         "grok-code-fast-1-0825"
       ],
-      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table.",
+      "notes": "Higher rates apply to the full request at 200,000 prompt tokens. Pricing source is the provider markdown table. Reached end of life on 2026-11-19 and is no longer served; historical rates retained.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -2947,7 +2971,7 @@
     {
       "id": "gemini-3.8-flash",
       "provider": "google",
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 1.5,
@@ -2955,7 +2979,7 @@
         "cache_read": 0.15
       },
       "context_window": 1048576,
-      "notes": "Regular baseline effective 2027-01-01. Through 2026-12-31 token rates are discounted 50%; promotion is not structured. Cache storage and grounding are additional charges. gemini-3.7-flash automatically routes to this model and is billed at these rates.",
+      "notes": "Regular baseline effective 2027-01-01. Through 2026-12-31 token rates are discounted 50%; promotion is not structured. Cache storage and grounding are additional charges. gemini-3.7-flash automatically routes to this model and is billed at these rates. gemini-2.5-pro automatically routes here at these rates from 2026-12-01.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -3001,13 +3025,14 @@
       "aliases": [
         "gemini-3.7-flash",
         "gemini-3.7",
-        "gem-3.7-flash"
+        "gem-3.7-flash",
+        "gemini-2.5-pro"
       ]
     },
     {
       "id": "gemini-3.1-flash-lite",
       "provider": "google",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.25,
@@ -3015,7 +3040,7 @@
         "cache_read": 0.025
       },
       "context_window": 1048576,
-      "notes": "Text input/output rates. Cache storage and grounding are additional charges.",
+      "notes": "Text input/output rates. Cache storage and grounding are additional charges. Shutdown scheduled no earlier than 2027-05-07.",
       "pricing_tiers": [
         {
           "service_tier": "standard",
@@ -3063,15 +3088,19 @@
     {
       "id": "mistral-large-4",
       "provider": "mistral",
-      "as_of": "2026-11-05",
-      "status": "preview",
+      "as_of": "2026-12-29",
+      "status": "current",
       "pricing": {
         "input": 0.7,
         "output": 2.1,
         "cache_read": 0.07
       },
       "context_window": 1000000,
-      "aliases": [],
+      "aliases": [
+        "mistral-large-4-0",
+        "mistral-large-latest",
+        "mistral-large"
+      ],
       "notes": "Standard global USD list rates. Alternate services omitted without published model-specific rates."
     },
     {
@@ -3109,7 +3138,7 @@
     {
       "id": "mistral-small-2603",
       "provider": "mistral",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.15,
@@ -3120,12 +3149,12 @@
       "aliases": [
         "mistral-small-4"
       ],
-      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates."
+      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates. Cache read uses the documented default of 10% of input, because the pricing table lists no model-specific cached rate."
     },
     {
       "id": "ministral-14b-2512",
       "provider": "mistral",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.2,
@@ -3136,12 +3165,12 @@
       "aliases": [
         "ministral-3-14b"
       ],
-      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates."
+      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates. Cache read uses the documented default of 10% of input, because the pricing table lists no model-specific cached rate."
     },
     {
       "id": "ministral-8b-2512",
       "provider": "mistral",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.15,
@@ -3152,12 +3181,12 @@
       "aliases": [
         "ministral-3-8b"
       ],
-      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates."
+      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates. Cache read uses the documented default of 10% of input, because the pricing table lists no model-specific cached rate."
     },
     {
       "id": "ministral-3b-2512",
       "provider": "mistral",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.1,
@@ -3168,13 +3197,13 @@
       "aliases": [
         "ministral-3-3b"
       ],
-      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates."
+      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates. Cache read uses the documented default of 10% of input, because the pricing table lists no model-specific cached rate."
     },
     {
       "id": "codestral-2508",
       "provider": "mistral",
       "as_of": "2026-10-07",
-      "status": "current",
+      "status": "legacy",
       "pricing": {
         "input": 0.3,
         "output": 0.9,
@@ -3184,7 +3213,7 @@
       "aliases": [
         "codestral"
       ],
-      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates."
+      "notes": "Standard global USD. Alternate service rates omitted because the retrieved pricing table supplies only standard rates. Deprecated 2026-11-30; retires 2026-12-31. Removed from the pricing table; historical rates retained."
     },
     {
       "id": "command-a-03-2025",
@@ -3203,7 +3232,7 @@
     {
       "id": "command-r7b-12-2024",
       "provider": "cohere",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.0375,
@@ -3217,7 +3246,7 @@
     {
       "id": "command-r-08-2024",
       "provider": "cohere",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.15,
@@ -3231,7 +3260,7 @@
     {
       "id": "command-r-plus-08-2024",
       "provider": "cohere",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 2.5,
@@ -3245,7 +3274,7 @@
     {
       "id": "c4ai-aya-expanse-32b",
       "provider": "cohere",
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
       "pricing": {
         "input": 0.5,
@@ -3265,9 +3294,9 @@
         "output": 30,
         "cache_read": 0.5
       },
-      "as_of": "2026-10-07",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Rolling endpoint for the latest ChatGPT Instant model. Specific historical snapshot remains a separate dated entry. Pricing verification incomplete on 2026-11-05: model remains documented but is absent from current pricing tables; prior rates retained."
+      "notes": "Rolling endpoint for the latest ChatGPT Instant model. Specific historical snapshot remains a separate dated entry. Rates are published in the specialized pricing table."
     },
     {
       "id": "claude-haiku-5-5",
@@ -3336,67 +3365,9 @@
           }
         }
       ],
-      "as_of": "2026-10-08",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global first-party API. Higher rates apply to the full request above 100,000 input tokens. Batch and caching discounts stack; regional uplifts excluded."
-    },
-    {
-      "id": "gemini-4-argon",
-      "provider": "google",
-      "aliases": [
-        "argon"
-      ],
-      "context_window": 1048576,
-      "pricing": {
-        "input": 4,
-        "output": 20,
-        "cache_read": 0.2
-      },
-      "pricing_tiers": [
-        {
-          "service_tier": "standard",
-          "input_tokens_min": 0,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 4,
-            "output": 20,
-            "cache_read": 0.2
-          }
-        },
-        {
-          "service_tier": "batch",
-          "input_tokens_min": 0,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 2,
-            "output": 10,
-            "cache_read": 0.1
-          }
-        },
-        {
-          "service_tier": "flex",
-          "input_tokens_min": 0,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 2,
-            "output": 10,
-            "cache_read": 0.1
-          }
-        },
-        {
-          "service_tier": "priority",
-          "input_tokens_min": 0,
-          "input_tokens_max": null,
-          "pricing": {
-            "input": 7.2,
-            "output": 36,
-            "cache_read": 0.36
-          }
-        }
-      ],
-      "as_of": "2026-10-14",
-      "status": "current",
-      "notes": "Global first-party Gemini API. Regular baseline effective 2026-12-01. Through 2026-11-30 all listed token rates are discounted 50%; promotion is not structured. Context is the unified input/output limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges."
     },
     {
       "id": "kimi-k2.6",
@@ -3432,7 +3403,7 @@
           }
         }
       ],
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "legacy",
       "notes": "First-party Kimi API global USD list rates; pre-tax. Batch rates are transcribed directly from the published table. Cache-write prices are not published for this endpoint. Closed to new users from 2026-10-31; planned retirement by end of December 2026. Published Batch prices take precedence over inferred factors."
     },
@@ -3449,7 +3420,7 @@
         "output": 8,
         "cache_read": 0.38
       },
-      "as_of": "2026-11-05",
+      "as_of": "2026-12-29",
       "status": "legacy",
       "notes": "First-party Kimi API global USD list rates; pre-tax. Separately priced HighSpeed endpoint serving Kimi K2.7 Code. Batch support and cache-write prices are not published for this endpoint. Closed to new users from 2026-10-31; planned retirement by end of December 2026. Published Batch prices take precedence over inferred factors."
     },
@@ -3576,8 +3547,8 @@
         }
       ],
       "status": "current",
-      "notes": "Global USD. Long-context band applies to the full request above 272,000 input tokens. Cache writes use 30m or 12h retention; regional uplifts excluded.",
-      "as_of": "2026-11-05"
+      "notes": "Global USD. Long-context band applies to the full request above 272,000 input tokens. Cache writes use 30m or 12h retention; regional uplifts excluded. Background completion windows discount model token rates by 30% (2-hour) or 40% (8-hour) and are not structured.",
+      "as_of": "2026-12-29"
     },
     {
       "id": "kimi-k3.1-pro",
@@ -3621,7 +3592,7 @@
           }
         }
       ],
-      "as_of": "2026-11-05"
+      "as_of": "2026-12-29"
     },
     {
       "id": "kimi-k3.1-pro-highspeed",
@@ -3639,7 +3610,7 @@
       },
       "status": "current",
       "notes": "First-party global pre-tax USD. Highspeed is a separate endpoint; cache TTL defaults to 5m.",
-      "as_of": "2026-11-05"
+      "as_of": "2026-12-29"
     },
     {
       "id": "glm-5.3-flashx-legal",
@@ -3652,7 +3623,7 @@
       },
       "status": "current",
       "notes": "Z.AI international USD list rates. Temporary free cache storage is not a token cache-write price.",
-      "as_of": "2026-11-05"
+      "as_of": "2026-12-29"
     },
     {
       "id": "claude-fable-5-2",
@@ -3710,7 +3681,7 @@
           }
         }
       ],
-      "as_of": "2026-11-13",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global Claude API list rates. Full 1M context at standard rates. Batch halves all token rates; Fast doubles them."
     },
@@ -3768,7 +3739,7 @@
           }
         }
       ],
-      "as_of": "2026-11-13",
+      "as_of": "2026-12-29",
       "status": "current",
       "notes": "Global Claude API list rates. Full 1M context at standard rates. Batch halves all token rates; Fast doubles them. Access requires organization verification through an Anthropic verification program, such as the Cyber Verification Program."
     },
@@ -3777,7 +3748,9 @@
       "provider": "google",
       "aliases": [
         "carbon",
-        "gemini-4"
+        "gemini-4",
+        "gemini-4-argon",
+        "argon"
       ],
       "context_window": 1048576,
       "pricing": {
@@ -3827,9 +3800,9 @@
           }
         }
       ],
-      "as_of": "2026-11-13",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges. Regular baseline effective 2026-12-01; through 2026-11-30 all listed token rates are discounted 50%. Promotion is not structured."
+      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges. From 2026-12-15, gemini-4-argon requests from existing projects route to this model at these rates; new projects cannot call that name. From 2027-01-12, cache writes on Standard, Flex and Priority bill at 1.25x the service input rate; there is no cache-write surcharge before then, so no write rate is listed."
     },
     {
       "id": "gemini-4-hydrogen",
@@ -3885,16 +3858,15 @@
           }
         }
       ],
-      "as_of": "2026-11-13",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges."
+      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges. From 2027-01-12, cache writes on Standard, Flex and Priority bill at 1.25x the service input rate; there is no cache-write surcharge before then, so no write rate is listed."
     },
     {
       "id": "gpt-6-cyber",
       "provider": "openai",
       "aliases": [
-        "6-cyber",
-        "cyber"
+        "6-cyber"
       ],
       "context_window": 1050000,
       "pricing": {
@@ -3926,13 +3898,753 @@
           "pricing": {
             "input": 40,
             "output": 150,
-            "cache_read": 4
+            "cache_read": 4,
+            "cache_write": 50,
+            "cache_30m_write": 50,
+            "cache_12h_write": 100
           }
         }
       ],
-      "as_of": "2026-11-13",
+      "as_of": "2026-12-29",
       "status": "current",
-      "notes": "Global USD Standard rates. Requires Daybreak Red access and approval. Long-context band applies to the full request above 272,000 input tokens. Long-context cache writes and other service prices are unpublished. Model-specific pricing is absent from the general pricing audit tables; verified separately. Regional uplifts excluded."
+      "notes": "Global USD Standard rates. Requires Daybreak Red access. Long-context band applies to the full request above 272,000 input tokens. Other service prices are unpublished. Listed in the specialized pricing table, which the pricing audit does not parse; verified separately. Regional uplifts excluded."
+    },
+    {
+      "id": "claude-opus-5-6",
+      "provider": "anthropic",
+      "aliases": [
+        "opus",
+        "opus-5.6",
+        "claude-opus-5.6",
+        "opus-5-6"
+      ],
+      "context_window": 1000000,
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.2,
+        "cache_5m_write": 5.0,
+        "cache_1h_write": 8
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.2,
+            "cache_5m_write": 5.0,
+            "cache_1h_write": 8
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_5m_write": 2.5,
+            "cache_1h_write": 4.0
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_5m_write": 10.0,
+            "cache_1h_write": 16.0
+          }
+        }
+      ],
+      "notes": "Global Claude API list rates. Full 1M context at standard rates. Batch halves all token rates. Fast doubles them, but on Opus 5.6 it is offered only on Claude Models on Google Cloud, not on the Claude API; the listed Fast rates are the Anthropic-managed Google Cloud rates."
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "provider": "anthropic",
+      "aliases": [
+        "sonnet",
+        "sonnet-5.6",
+        "claude-sonnet-5.6",
+        "sonnet-5-6"
+      ],
+      "context_window": 1000000,
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cache_read": 0.1,
+        "cache_5m_write": 2.5,
+        "cache_1h_write": 4
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.1,
+            "cache_5m_write": 2.5,
+            "cache_1h_write": 4
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 1.0,
+            "output": 5.0,
+            "cache_read": 0.05,
+            "cache_5m_write": 1.25,
+            "cache_1h_write": 2.0
+          }
+        }
+      ],
+      "notes": "Global Claude API list rates. Full 1M context at standard rates. Batch halves all token rates."
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "provider": "openai",
+      "aliases": [
+        "6.3-astra",
+        "astra"
+      ],
+      "context_window": 1050000,
+      "pricing": {
+        "input": 8.0,
+        "output": 40.0,
+        "cache_read": 0.4,
+        "cache_30m_write": 10.0,
+        "cache_12h_write": 20.0,
+        "cache_write": 10.0
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_30m_write": 10.0,
+            "cache_12h_write": 20.0,
+            "cache_write": 10.0
+          }
+        },
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 16.0,
+            "output": 60.0,
+            "cache_read": 0.8,
+            "cache_30m_write": 20.0,
+            "cache_12h_write": 40.0,
+            "cache_write": 20.0
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 16.0,
+            "output": 80.0,
+            "cache_read": 0.8,
+            "cache_30m_write": 20.0,
+            "cache_12h_write": 40.0,
+            "cache_write": 20.0
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 32.0,
+            "output": 120.0,
+            "cache_read": 1.6,
+            "cache_30m_write": 40.0,
+            "cache_12h_write": 80.0,
+            "cache_write": 40.0
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_30m_write": 5.0,
+            "cache_12h_write": 10.0,
+            "cache_write": 5.0
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 8.0,
+            "output": 30.0,
+            "cache_read": 0.4,
+            "cache_30m_write": 10.0,
+            "cache_12h_write": 20.0,
+            "cache_write": 10.0
+          }
+        }
+      ],
+      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request above 272,000 input tokens. Cache writes use 30m or 12h retention. Batch is supported; Flex and Ultrafast are not. Audio input is billed at the same token rates. Background completion windows discount model token rates by 30% (2-hour) or 40% (8-hour) and are not structured."
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "provider": "openai",
+      "aliases": [
+        "6.2-astra"
+      ],
+      "context_window": 1050000,
+      "pricing": {
+        "input": 8.0,
+        "output": 40.0,
+        "cache_read": 0.4,
+        "cache_30m_write": 10.0,
+        "cache_12h_write": 20.0,
+        "cache_write": 10.0
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 8.0,
+            "output": 40.0,
+            "cache_read": 0.4,
+            "cache_30m_write": 10.0,
+            "cache_12h_write": 20.0,
+            "cache_write": 10.0
+          }
+        },
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 16.0,
+            "output": 60.0,
+            "cache_read": 0.8,
+            "cache_30m_write": 20.0,
+            "cache_12h_write": 40.0,
+            "cache_write": 20.0
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 16.0,
+            "output": 80.0,
+            "cache_read": 0.8,
+            "cache_30m_write": 20.0,
+            "cache_12h_write": 40.0,
+            "cache_write": 20.0
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 32.0,
+            "output": 120.0,
+            "cache_read": 1.6,
+            "cache_30m_write": 40.0,
+            "cache_12h_write": 80.0,
+            "cache_write": 40.0
+          }
+        },
+        {
+          "service_tier": "ultrafast",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 48.0,
+            "output": 240.0,
+            "cache_read": 2.4,
+            "cache_30m_write": 60.0,
+            "cache_12h_write": 120.0,
+            "cache_write": 60.0
+          }
+        },
+        {
+          "service_tier": "ultrafast",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 96.0,
+            "output": 360.0,
+            "cache_read": 4.8,
+            "cache_30m_write": 120.0,
+            "cache_12h_write": 240.0,
+            "cache_write": 120.0
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_30m_write": 5.0,
+            "cache_12h_write": 10.0,
+            "cache_write": 5.0
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 8.0,
+            "output": 30.0,
+            "cache_read": 0.4,
+            "cache_30m_write": 10.0,
+            "cache_12h_write": 20.0,
+            "cache_write": 10.0
+          }
+        }
+      ],
+      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request above 272,000 input tokens. Cache writes use 30m or 12h retention. Batch is supported; Flex is not. Ultrafast lists the regular rate of 6x Standard effective 2027-03-01; through 2027-02-28 (Pacific time) it is discounted to 3x Standard. Promotion is not structured. Background completion windows discount model token rates by 30% (2-hour) or 40% (8-hour) and are not structured."
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "provider": "openai",
+      "aliases": [
+        "6.2-sol",
+        "sol",
+        "codex"
+      ],
+      "context_window": 1050000,
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "cache_read": 0.1,
+        "cache_30m_write": 2.5,
+        "cache_12h_write": 5.0,
+        "cache_write": 2.5
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.1,
+            "cache_30m_write": 2.5,
+            "cache_12h_write": 5.0,
+            "cache_write": 2.5
+          }
+        },
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 4.0,
+            "output": 15.0,
+            "cache_read": 0.2,
+            "cache_30m_write": 5.0,
+            "cache_12h_write": 10.0,
+            "cache_write": 5.0
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2,
+            "cache_30m_write": 5.0,
+            "cache_12h_write": 10.0,
+            "cache_write": 5.0
+          }
+        },
+        {
+          "service_tier": "fast",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 8.0,
+            "output": 30.0,
+            "cache_read": 0.4,
+            "cache_30m_write": 10.0,
+            "cache_12h_write": 20.0,
+            "cache_write": 10.0
+          }
+        },
+        {
+          "service_tier": "ultrafast",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 12.0,
+            "output": 60.0,
+            "cache_read": 0.6,
+            "cache_30m_write": 15.0,
+            "cache_12h_write": 30.0,
+            "cache_write": 15.0
+          }
+        },
+        {
+          "service_tier": "ultrafast",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 24.0,
+            "output": 90.0,
+            "cache_read": 1.2,
+            "cache_30m_write": 30.0,
+            "cache_12h_write": 60.0,
+            "cache_write": 30.0
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 1.0,
+            "output": 5.0,
+            "cache_read": 0.05,
+            "cache_30m_write": 1.25,
+            "cache_12h_write": 2.5,
+            "cache_write": 1.25
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 2.0,
+            "output": 7.5,
+            "cache_read": 0.1,
+            "cache_30m_write": 2.5,
+            "cache_12h_write": 5.0,
+            "cache_write": 2.5
+          }
+        }
+      ],
+      "notes": "Global processing. Regional/FedRAMP uplifts excluded. Long-context band applies to the full request above 272,000 input tokens. Cache writes use 30m or 12h retention. Batch is supported; Flex is not. Ultrafast lists the regular rate of 6x Standard effective 2027-03-01; through 2027-02-28 (Pacific time) it is discounted to 3x Standard. Promotion is not structured. Background completion windows discount model token rates by 30% (2-hour) or 40% (8-hour) and are not structured."
+    },
+    {
+      "id": "gpt-6.2-cyber",
+      "provider": "openai",
+      "aliases": [
+        "6.2-cyber",
+        "cyber"
+      ],
+      "context_window": 1050000,
+      "pricing": {
+        "input": 40,
+        "output": 200,
+        "cache_read": 2,
+        "cache_write": 50,
+        "cache_30m_write": 50,
+        "cache_12h_write": 100
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": 272000,
+          "pricing": {
+            "input": 40,
+            "output": 200,
+            "cache_read": 2,
+            "cache_write": 50,
+            "cache_30m_write": 50,
+            "cache_12h_write": 100
+          }
+        },
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 272001,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 80,
+            "output": 300,
+            "cache_read": 4,
+            "cache_write": 100,
+            "cache_30m_write": 100,
+            "cache_12h_write": 200
+          }
+        }
+      ],
+      "notes": "Global USD Standard rates. Requires Daybreak Red access and approval. Long-context band applies to the full request above 272,000 input tokens. Other service prices are unpublished. Listed in the specialized pricing table, which the pricing audit does not parse; verified separately. Regional uplifts excluded."
+    },
+    {
+      "id": "gemini-4-neon",
+      "provider": "google",
+      "aliases": [
+        "neon"
+      ],
+      "context_window": 1048576,
+      "pricing": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.15
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.15
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075
+          }
+        },
+        {
+          "service_tier": "flex",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075
+          }
+        },
+        {
+          "service_tier": "priority",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 5.4,
+            "output": 27.0,
+            "cache_read": 0.27
+          }
+        }
+      ],
+      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges. From 2027-01-12, cache writes on Standard, Flex and Priority bill at 1.25x the service input rate; there is no cache-write surcharge before then, so no write rate is listed."
+    },
+    {
+      "id": "gemini-helium",
+      "provider": "google",
+      "aliases": [
+        "helium"
+      ],
+      "context_window": 1048576,
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5,
+        "cache_read": 0.075
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "pricing_tiers": [
+        {
+          "service_tier": "standard",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache_read": 0.075
+          }
+        },
+        {
+          "service_tier": "batch",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 0.75,
+            "output": 3.75,
+            "cache_read": 0.0375
+          }
+        },
+        {
+          "service_tier": "flex",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 0.75,
+            "output": 3.75,
+            "cache_read": 0.0375
+          }
+        },
+        {
+          "service_tier": "priority",
+          "input_tokens_min": 0,
+          "input_tokens_max": null,
+          "pricing": {
+            "input": 2.7,
+            "output": 13.5,
+            "cache_read": 0.135
+          }
+        }
+      ],
+      "notes": "Global first-party Gemini API list rates. Unified input/output context limit. Implicit caching only; explicit caching is unsupported. Grounding incurs additional charges. From 2027-01-12, cache writes on Standard, Flex and Priority bill at 1.25x the service input rate; there is no cache-write surcharge before then, so no write rate is listed."
+    },
+    {
+      "id": "kimi-k3.2-flash",
+      "provider": "moonshot",
+      "aliases": [
+        "k3.2-flash"
+      ],
+      "context_window": 1048576,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006,
+        "cache_5m_write": 0.3,
+        "cache_1h_write": 0.6
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "notes": "First-party global pre-tax USD. Cache TTL defaults to 5m. Batch is not published for this endpoint."
+    },
+    {
+      "id": "glm-5.4",
+      "provider": "zhipu",
+      "aliases": [
+        "glm5.4"
+      ],
+      "context_window": 1000000,
+      "pricing": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "notes": "Cache storage is temporarily free; storage charges are not token write prices."
+    },
+    {
+      "id": "mistral-5-flash",
+      "provider": "mistral",
+      "aliases": [
+        "mistral-5-0-flash"
+      ],
+      "context_window": 1000000,
+      "pricing": {
+        "input": 0.21,
+        "output": 0.6,
+        "cache_read": 0.025
+      },
+      "as_of": "2026-12-29",
+      "status": "preview",
+      "notes": "Public preview. Standard global USD list rates; regional inference adds 10%. Alternate services omitted without published model-specific rates."
+    },
+    {
+      "id": "mistral-5-nano",
+      "provider": "mistral",
+      "aliases": [
+        "mistral-5-0-nano"
+      ],
+      "context_window": 1000000,
+      "pricing": {
+        "input": 0.105,
+        "output": 0.3,
+        "cache_read": 0.0125
+      },
+      "as_of": "2026-12-29",
+      "status": "preview",
+      "notes": "Public preview. Standard global USD list rates; regional inference adds 10%. Alternate services omitted without published model-specific rates."
+    },
+    {
+      "id": "qwen4-max",
+      "provider": "qwen",
+      "aliases": [
+        "qwen-4-max",
+        "qwen4-max-preview"
+      ],
+      "context_window": 1000000,
+      "pricing": {
+        "input": 1.413,
+        "output": 4.24
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "notes": "Global deployment scope. Cache read omitted because public documentation defers the model-specific rate to the console. Batch is published only for Beijing. qwen4-max-preview routes to this model at these rates."
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "provider": "qwen",
+      "aliases": [
+        "qwen-4-35b-a3b"
+      ],
+      "context_window": 1000000,
+      "pricing": {
+        "input": 0.057,
+        "output": 0.339,
+        "cache_read": 0.003
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "notes": "Global deployment scope. Cache read is the published implicit cache-hit rate. Explicit cache creation and explicit cache hits are priced separately and are not structured."
+    },
+    {
+      "id": "muse-glimmer-1.5-30b",
+      "provider": "meta",
+      "aliases": [
+        "muse-glimmer-1.5",
+        "meta-models/Muse-Glimmer-1.5-30B"
+      ],
+      "context_window": 1048576,
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.04
+      },
+      "as_of": "2026-12-29",
+      "status": "current",
+      "notes": "Hosted endpoint: meta-models/Muse-Glimmer-1.5-30B. Context is the served API limit."
     }
   ]
 }

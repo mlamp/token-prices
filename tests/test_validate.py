@@ -189,7 +189,8 @@ class CatalogTests(unittest.TestCase):
                          {'input': 20, 'output': 100, 'cache_read': 2,
                           'cache_write': 25, 'cache_30m_write': 25, 'cache_12h_write': 50})
         self.assertEqual(self.select('gpt-6-cyber', 'standard', 272001),
-                         {'input': 40, 'output': 150, 'cache_read': 4})
+                         {'input': 40, 'output': 150, 'cache_read': 4,
+                          'cache_write': 50, 'cache_30m_write': 50, 'cache_12h_write': 100})
         with self.assertRaises(StopIteration):
             self.select('gpt-6-cyber', 'batch', 100)
         self.assertIn('Daybreak Red', self.models['gpt-6-cyber']['notes'])
@@ -215,8 +216,10 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(self.select(mid, service, 1048576),
                                  {'input': round(price*factor, 8), 'output': round(price*5*factor, 8),
                                   'cache_read': round(cached*factor, 8)})
-        self.assertIn('2026-11-30', self.models['gemini-4-carbon']['notes'])
-        self.assertIn('fast-mode-2026-02-01', self.models['claude-opus-4-8']['notes'])
+        self.assertNotIn('discounted', self.models['gemini-4-carbon']['notes'])
+        self.assertIn('2026-11-30', self.models['claude-opus-4-8']['notes'])
+        with self.assertRaises(StopIteration):
+            self.select('claude-opus-4-8', 'fast', 100)
         self.assertEqual(self.models['claude-opus-4-8']['status'], 'current')
 
     def test_missing_long_context_service_is_not_standard(self):
@@ -260,13 +263,15 @@ class CatalogTests(unittest.TestCase):
         for mid, rates in expected.items():
             actual = self.models[mid]['pricing']
             self.assertEqual(tuple(actual[k] for k in ['input', 'output', 'cache_read']), rates)
-        self.assertNotIn('cache_read', self.models['qwen3.8-flash']['pricing'])
+        self.assertEqual(self.models['qwen3.8-flash']['pricing']['cache_read'], .014)
+        self.assertNotIn('cache_read', self.models['qwen4-max']['pricing'])
         self.assertNotIn('cache_read', self.models['command-a-03-2025']['pricing'])
 
     def test_redirects_and_generic_aliases(self):
         aliases = {a.lower(): m['id'] for m in self.doc['models'] for a in m.get('aliases', [])}
-        expected = {'sol': 'gpt-6.1-sol', 'opus': 'claude-opus-5-5',
-                    'sonnet': 'claude-sonnet-5-5', 'fable': 'claude-fable-5-2',
+        expected = {'sol': 'gpt-6.2-sol', 'astra': 'gpt-6.3-astra', 'codex': 'gpt-6.2-sol',
+                    'cyber': 'gpt-6.2-cyber', 'opus': 'claude-opus-5-6',
+                    'sonnet': 'claude-sonnet-5-6', 'fable': 'claude-fable-5-2',
                     'deepseek-v4-flash-vision-exp': 'deepseek-v4.1-flash',
                     'grok-code-fast-1': 'grok-build-0.1', 'grok-4-fast': 'grok-4.3',
                     'llama-4-maverick': 'gemma-4-31b-it'}
@@ -281,6 +286,7 @@ class CatalogTests(unittest.TestCase):
             'claude-sonnet-4-6', 'claude-haiku-4-5-20251001',
             'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-mythos-5-2',
             'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5',
+            'claude-opus-5-6', 'claude-sonnet-5-6',
         }
         self.assertEqual({m['id'] for m in self.doc['models']
                           if m['provider'] == 'anthropic'}, expected)
@@ -311,21 +317,77 @@ class CatalogTests(unittest.TestCase):
                          {'input': .95, 'output': 4, 'cache_read': .19})
         self.assertEqual(self.models['kimi-k2.7-code']['context_window'], 262144)
 
-    def test_argon_regular_service_rates_and_implicit_cache(self):
-        # Google pricing: regular rates from December 1; 50% discount until then.
-        model = self.models['gemini-4-argon']
-        self.assertEqual(model['context_window'], 1048576)
-        self.assertEqual(model['pricing'], {'input': 4, 'output': 20, 'cache_read': .2})
-        expected = {
-            'standard': {'input': 4, 'output': 20, 'cache_read': .2},
-            'batch': {'input': 2, 'output': 10, 'cache_read': .1},
-            'flex': {'input': 2, 'output': 10, 'cache_read': .1},
-            'priority': {'input': 7.2, 'output': 36, 'cache_read': .36},
-        }
-        for service, pricing in expected.items():
-            self.assertEqual(self.select(model['id'], service, 1048576), pricing)
-        self.assertIn('2026-11-30', model['notes'])
-        self.assertIn('2026-12-01', model['notes'])
+    def test_qwen_global_scope_has_no_batch(self):
+        self.assertEqual(self.select('qwen3.7-flash', 'standard', 256001)['output'], .66)
+        with self.assertRaises(StopIteration):
+            self.select('qwen3.7-flash', 'batch', 100)
+
+    def test_google_retired_names_follow_the_billed_model(self):
+        names = {a: m['id'] for m in self.doc['models'] for a in m.get('aliases', [])}
+        for alias, mid in [('gemini-4-argon', 'gemini-4-carbon'), ('argon', 'gemini-4-carbon'),
+                           ('gemini-2.5-pro', 'gemini-3.8-flash'),
+                           ('gemini-2.5-flash', 'gemini-3.5-flash-lite')]:
+            self.assertEqual(names[alias], mid)
+            self.assertNotIn(alias, self.models)
+
+    def test_december_claude_5_6(self):
+        for mid, price in [('claude-opus-5-6', 4), ('claude-sonnet-5-6', 2)]:
+            self.assertEqual(self.models[mid]['context_window'], 1000000)
+            for service, factor in [('standard', 1), ('batch', .5)]:
+                self.assertEqual(self.select(mid, service, 1000000),
+                                 {'input': price*factor, 'output': price*5*factor,
+                                  'cache_read': price*.05*factor,
+                                  'cache_5m_write': price*1.25*factor, 'cache_1h_write': price*2*factor})
+        self.assertEqual(self.select('claude-opus-5-6', 'fast', 0)['output'], 40)
+        self.assertIn('not on the Claude API', self.models['claude-opus-5-6']['notes'])
+        with self.assertRaises(StopIteration):
+            self.select('claude-sonnet-5-6', 'fast', 0)
+
+    def test_december_openai_services(self):
+        def rates(i, o, r, w):
+            return {'input': i, 'output': o, 'cache_read': r, 'cache_write': w,
+                    'cache_30m_write': w, 'cache_12h_write': w*2}
+        for mid in ['gpt-6.3-astra', 'gpt-6.2-astra']:
+            self.assertEqual(self.select(mid, 'standard', 272000), rates(8, 40, .4, 10))
+            self.assertEqual(self.select(mid, 'standard', 272001), rates(16, 60, .8, 20))
+            self.assertEqual(self.select(mid, 'batch', 272001), rates(8, 30, .4, 10))
+            self.assertEqual(self.select(mid, 'fast', 272000), rates(16, 80, .8, 20))
+        self.assertEqual(self.select('gpt-6.2-sol', 'standard', 272000), rates(2, 10, .1, 2.5))
+        # Regular Ultrafast is 6x Standard; the 3x promotion stays in notes.
+        self.assertEqual(self.select('gpt-6.2-astra', 'ultrafast', 272000), rates(48, 240, 2.4, 60))
+        self.assertEqual(self.select('gpt-6.2-sol', 'ultrafast', 272001), rates(24, 90, 1.2, 30))
+        for mid in ['gpt-6.2-astra', 'gpt-6.2-sol']:
+            self.assertIn('2027-02-28', self.models[mid]['notes'])
+        for mid, service in [('gpt-6.3-astra', 'ultrafast'), ('gpt-6.3-astra', 'flex'), ('gpt-6.2-sol', 'flex')]:
+            with self.assertRaises(StopIteration):
+                self.select(mid, service, 0)
+        self.assertEqual(self.select('gpt-6.2-cyber', 'standard', 272001), rates(80, 300, 4, 100))
+        self.assertEqual(self.select('gpt-5.6-sol', 'standard', 272000), rates(5, 30, .5, 6.25))
+
+    def test_december_other_providers(self):
+        for mid, price in [('gemini-4-neon', 3), ('gemini-helium', 1.5)]:
+            for service, factor in [('standard', 1), ('batch', .5), ('flex', .5), ('priority', 1.8)]:
+                self.assertEqual(self.select(mid, service, 1048576),
+                                 {'input': round(price*factor, 8), 'output': round(price*5*factor, 8),
+                                  'cache_read': round(price*.05*factor, 8)})
+            self.assertIn('2027-01-12', self.models[mid]['notes'])
+        self.assertEqual(self.select('grok-4.7', 'batch', 199999),
+                         {'input': 1.6, 'output': 4.8, 'cache_read': .4})
+        self.assertEqual(self.select('grok-4.5', 'batch', 200000),
+                         {'input': 3.2, 'output': 9.6, 'cache_read': .48})
+        for mid, pricing in {
+            'kimi-k3.2-flash': {'input': .3, 'output': 1.2, 'cache_read': .006,
+                                'cache_5m_write': .3, 'cache_1h_write': .6},
+            'glm-5.4': {'input': 1.4, 'output': 4.4, 'cache_read': .26},
+            'mistral-5-flash': {'input': .21, 'output': .6, 'cache_read': .025},
+            'mistral-5-nano': {'input': .105, 'output': .3, 'cache_read': .0125},
+            'qwen4-max': {'input': 1.413, 'output': 4.24},
+            'muse-glimmer-1.5-30b': {'input': .3, 'output': 1.2, 'cache_read': .04},
+            'qwen4-35b-a3b': {'input': .057, 'output': .339, 'cache_read': .003},
+        }.items():
+            self.assertEqual(self.models[mid]['pricing'], pricing)
+        for mid in ['grok-build-0.1', 'gpt-5.3-codex', 'gpt-5.4-nano', 'codestral-2508', 'kimi-k2.5']:
+            self.assertEqual(self.models[mid]['status'], 'legacy')
 
     def test_kimi_endpoint_cache_and_batch_differences(self):
         # Kimi pricing/chat.md and pricing/batch: HighSpeed is its own endpoint.
