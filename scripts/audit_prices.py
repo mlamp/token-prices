@@ -31,9 +31,11 @@ def rate(value: str) -> float | None:
 def parse_openai(body: str) -> dict:
     # Only this complete table layout is supported; never guess a new layout.
     match = re.search(r'Short context:\s*≤([0-9]+)K input tokens\.\s*Long context:\s*>\1K input tokens\.', body)
-    if not match:
+    prose = re.search(r'use \*\*Short\*\* for requests with up to ([0-9]+),000 input tokens, including cached input\. '
+                      r'Above \1,000 input tokens, Long rates apply', body)
+    if not match and not prose:
         raise ValueError('OpenAI short/long pricing boundary is missing or changed format')
-    boundary = int(match[1]) * 1000
+    boundary = int((match or prose)[1]) * 1000
     result = {}
     service = None
     header = None
@@ -101,7 +103,28 @@ def parse_openai(body: str) -> dict:
                     tier['input_tokens_max'] = boundary
     if not result:
         raise ValueError('OpenAI tables contain no recognized models')
+    apply_regular_ultrafast(body, result)
     return result
+
+
+def apply_regular_ultrafast(body: str, result: dict) -> None:
+    """Replace promotional Ultrafast rates with the published regular multiple of Standard."""
+    if 'Promotional Ultrafast pricing' not in body:
+        return
+    match = re.search(r'Promotional Ultrafast pricing for GPT-([0-9.]+) Astra and Sol ends [^.]+\. '
+                      r'Starting [^.]+, Ultrafast costs ([0-9]+)× the Standard rate for these models\.', body)
+    if not match:
+        raise ValueError('OpenAI Ultrafast promotion changed format')
+    for name in ['astra', 'sol']:
+        mid = f'gpt-{match[1]}-{name}'
+        tiers = result.get(mid, [])
+        standard = {t['input_tokens_min']: t['pricing'] for t in tiers if t['service_tier'] == 'standard'}
+        promotional = [t for t in tiers if t['service_tier'] == 'ultrafast']
+        if not promotional or any(t['input_tokens_min'] not in standard for t in promotional):
+            raise ValueError(f'{mid}: promotional Ultrafast rates lack a Standard counterpart')
+        for tier in promotional:
+            tier['pricing'] = {field: float(Decimal(str(value)) * int(match[2]))
+                               for field, value in standard[tier['input_tokens_min']].items()}
 
 
 def hosted_candidate(row: dict) -> dict:
